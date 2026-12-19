@@ -57,3 +57,6 @@ else:
             # df.to_csv("expenses.csv", index=False)  # Uncomment if using CSV
             
             st.rerun()
+            if st.button("Delete", key=f"del_{row['id']}_{i}"):
+    delete_expense(row["id"])
+    st.rerun()
