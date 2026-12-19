@@ -58,5 +58,5 @@ if col4.button("Delete", key=f"del_{idx}"):
             
             st.rerun()
             if st.button("Delete", key=f"del_{row['id']}_{i}"):
-              delete_expense(row["id"])
+            delete_expense(row["id"])
     st.rerun()
