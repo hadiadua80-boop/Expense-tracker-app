@@ -49,7 +49,7 @@ else:
         col2.write(row["Category"])
         col3.write(row["Amount"])
         
-        if col4.button("Delete", key=f"del_{idx}"):
+if col4.button("Delete", key=f"del_{idx}"):
             df = df.drop(index=idx).reset_index(drop=True)
             
             # Save back to wherever you store your data:
