@@ -32,3 +32,28 @@ st.dataframe(df)
 
 if not df.empty:
     st.bar_chart(df.groupby("Category")["Amount"].sum())
+    import streamlit as st
+import pandas as pd
+
+# Assuming your expenses are stored in a DataFrame called df
+# e.g., df = st.session_state["expenses"]
+
+st.subheader("Expenses")
+
+if df.empty:
+    st.info("No expenses added yet.")
+else:
+    for idx, row in df.iterrows():
+        col1, col2, col3, col4 = st.columns([2, 2, 2, 1])
+        col1.write(row["Date"])
+        col2.write(row["Category"])
+        col3.write(row["Amount"])
+        
+        if col4.button("Delete", key=f"del_{idx}"):
+            df = df.drop(index=idx).reset_index(drop=True)
+            
+            # Save back to wherever you store your data:
+            st.session_state["expenses"] = df
+            # df.to_csv("expenses.csv", index=False)  # Uncomment if using CSV
+            
+            st.rerun()
